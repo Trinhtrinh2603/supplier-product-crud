@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+    <h2>Edit Product</h2>
+    <form action="/products/<%= product._id %>" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control" value="<%= product.name %>" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input name="address" class="form-control" value="<%= product.address %>">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input name="phone" class="form-control" value="<%= product.phone %>">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Supplier</label>
+            <select name="supplierId" class="form-select" required>
+                <% suppliers.forEach(s=> { %>
+                    <option value="<%= s._id %>" <%=s._id.equals(product.supplierId) ? 'selected' : '' %>><%= s.name %>
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+        <button class="btn btn-primary">Update</button>
+        <a href="/products" class="btn btn-secondary">Cancel</a>
+    </form>
+
+    <%- include('../partials/footer') %>
